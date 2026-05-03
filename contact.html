@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Contact ALHAWAIJ TECH – Reach our USA and Pakistan offices. Get a free consultation for web development, mobile apps, cloud, and digital marketing." />
+  <title>Contact Us – ALHAWAIJ TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { navy: { 900: '#0A1F44', 800: '#132356', 700: '#1e3472', 50: '#f0f3fa' }, red: { 600: '#E11D2E', 700: '#c2111f' } }, fontFamily: { syne: ['Syne', 'sans-serif'], dm: ['DM Sans', 'sans-serif'] } } } }</script>
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-on-scroll.delay-1 {
+      transition-delay: .15s;
+    }
+
+    .animate-on-scroll.delay-2 {
+      transition-delay: .3s;
+    }
+
+    .animate-on-scroll.delay-3 {
+      transition-delay: .45s;
+    }
+
+    #navbar.scrolled {
+      background: #ffffff !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      /* optional shadow */
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #E11D2E;
+      transition: width .3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .page-hero {
+      background: linear-gradient(135deg, #0A1F44 0%, #132356 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: .75rem 1rem;
+      border-radius: .75rem;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #E11D2E;
+      box-shadow: 0 0 0 3px rgba(225, 29, 46, .08);
+    }
+
+    .dark .form-input {
+      background: #374151;
+      border-color: #4b5563;
+      color: #f9fafb;
+    }
+
+    .dark .form-input:focus {
+      border-color: #E11D2E;
+    }
+
+    .error-msg {
+      color: #E11D2E;
+      font-size: .78rem;
+      margin-top: .3rem;
+      min-height: 1rem;
+      display: block;
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 2s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 46, .4)
+      }
+
+      70% {
+        box-shadow: 0 0 0 12px rgba(225, 29, 46, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 46, 0)
+      }
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .faq-content.open {
+      max-height: 300px;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed w-full z-50 !bg-white border-b border-gray-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="ALHAWAIJ TECH Logo" class="h-12 w-auto object-contain">
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Home</a>
+          <a href="about.html" class="nav-link text-gray-900 text-sm font-medium">About</a>
+          <a href="services.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Services</a>
+          <a href="portfolio.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Portfolio</a>
+          <a href="career.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Careers</a>
+          <a href="contact.html"
+            class="nav-link active text-gray-700 hover:text-red-600 text-sm font-medium transition">Contact</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+
+          <!-- Theme Toggle -->
+          <button id="themeToggle"
+            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+
+            <svg id="moonIcon" class="w-4 h-4 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+            </svg>
+
+            <svg id="sunIcon" class="w-4 h-4 text-gray-700 hidden" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- Button -->
+          <a href="contact.html"
+            class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded font-syne font-semibold text-sm transition hover:shadow-lg hover:shadow-red-600/30">
+            Get Quote
+          </a>
+        </div>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn"
+          class="lg:hidden w-10 h-10 flex items-center justify-center rounded bg-gray-100 text-gray-700">
+
+          <svg id="menuIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+
+          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+      <div class="px-4 py-4 flex flex-col gap-3">
+        <a href="index.html" class="text-gray-700 hover:text-red-600 py-2">Home</a>
+        <a href="about.html" class="text-gray-900 py-2 font-medium">About</a>
+        <a href="services.html" class="text-gray-700 hover:text-red-600 py-2">Services</a>
+        <a href="portfolio.html" class="text-gray-700 hover:text-red-600 py-2">Portfolio</a>
+        <a href="career.html" class="text-gray-700 hover:text-red-600 py-2">Careers</a>
+        <a href="contact.html" class="text-gray-700 hover:text-red-600 py-2">Contact</a>
+
+        <a href="contact.html" class="bg-red-600 text-white px-4 py-2 rounded text-center font-semibold mt-2">
+          Get Quote
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero pt-32 pb-20">
+    <div class="absolute top-20 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span
+        class="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-medium px-4 py-2 rounded-full mb-6 border border-white/20"><i
+          class="fas fa-envelope text-red-400"></i> Get In Touch</span>
+      <h1 class="font-syne font-black text-5xl md:text-6xl text-white mb-5">Contact Us</h1>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto">Have a project in mind? We'd love to hear from you. Reach out
+        and we'll get back to you within 24 hours.</p>
+      <div class="flex items-center justify-center gap-2 mt-6 text-sm text-gray-400"><a href="index.html"
+          class="hover:text-white transition-colors">Home</a><i
+          class="fas fa-chevron-right text-xs text-red-500"></i><span class="text-white">Contact</span></div>
+    </div>
+  </section>
+
+  <!-- HOTLINE BANNER -->
+  <div class="bg-red-600 py-4">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center items-center gap-8 text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center pulse-ring"><i
+            class="fas fa-phone text-sm"></i></div>
+        <div><span class="text-white/70 text-xs block">USA Hotline</span><a href="tel:+18506803968"
+            class="font-syne font-bold text-lg tracking-wide">+1 (850) 680-3968</a></div>
+      </div>
+      <div class="w-px h-8 bg-white/30 hidden sm:block"></div>
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center"><i
+            class="fas fa-phone text-sm"></i></div>
+        <div><span class="text-white/70 text-xs block">Pakistan Hotline</span><a href="tel:+923125059507"
+            class="font-syne font-bold text-lg tracking-wide">+92 312 505 9507</a></div>
+      </div>
+      <div class="w-px h-8 bg-white/30 hidden sm:block"></div>
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center"><i
+            class="fas fa-clock text-sm"></i></div>
+        <div><span class="text-white/70 text-xs block">Business Hours</span><span class="font-syne font-bold">Mon–Sat:
+            9am–8pm · Sun: Closed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT DETAILS + FORM -->
+  <section class="py-24 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-12">
+
+        <!-- LEFT: Contact Info -->
+        <div class="lg:col-span-2 space-y-8 animate-on-scroll">
+          <div>
+            <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">Reach Us</span>
+            <h2 class="font-syne font-black text-3xl text-navy-900 dark:text-white mt-2 mb-3">Let's Start a Conversation
+            </h2>
+            <p class="text-gray-500 text-sm leading-relaxed">Whether you have a question, a project brief, or just want
+              to explore what's possible — our team is ready to help.</p>
+          </div>
+
+          <!-- USA Office -->
+          <div
+            class="bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 hover:shadow-lg transition-shadow">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-red-600/10 text-red-600 rounded-xl flex items-center justify-center flex-shrink-0 text-xl">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-1 flex items-center gap-2">USA Office
+                  <span class="text-xs bg-navy-900 text-white px-2 py-0.5 rounded font-dm">🇺🇸</span>
+                </h4>
+                <p class="text-gray-500 text-sm mb-2">7901 4th Street North #25245<br />St. Petersburg, FL 33702</p>
+                <a href="tel:+18506803968" class="text-red-600 font-semibold text-sm hover:underline">+1 (850)
+                  680-3968</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pakistan Office -->
+          <div
+            class="bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 hover:shadow-lg transition-shadow">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-red-600/10 text-red-600 rounded-xl flex items-center justify-center flex-shrink-0 text-xl">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-1 flex items-center gap-2">Pakistan
+                  Office <span class="text-xs bg-navy-900 text-white px-2 py-0.5 rounded font-dm">🇵🇰</span></h4>
+                <p class="text-gray-500 text-sm mb-2">F 7/4 Frash Town Phase 2<br />Islamabad, Pakistan</p>
+                <a href="tel:+923125059507" class="text-red-600 font-semibold text-sm hover:underline">+92 312 505
+                  9507</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email & Hours -->
+          <div
+            class="bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 hover:shadow-lg transition-shadow">
+            <div class="space-y-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 bg-red-600/10 text-red-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-0.5">Email Us</p><a href="mailto:info@alhawaijtech.com"
+                    class="text-navy-900 dark:text-white font-semibold text-sm hover:text-red-600 transition-colors">info@alhawaijtech.com</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-10 h-10 bg-red-600/10 text-red-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-0.5">Business Hours</p>
+                  <p class="text-navy-900 dark:text-white font-semibold text-sm">Mon–Sat: 9:00am – 8:00pm<br /><span
+                      class="text-gray-400 font-normal">Sunday: Closed</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div>
+            <p class="text-gray-500 text-sm mb-3 font-medium">Follow us on social media</p>
+            <div class="flex gap-3">
+              <a href="#"
+                class="w-10 h-10 bg-navy-900 hover:bg-red-600 text-white rounded-xl flex items-center justify-center transition-all hover:scale-110"><i
+                  class="fab fa-linkedin-in"></i></a>
+              <a href="#"
+                class="w-10 h-10 bg-navy-900 hover:bg-red-600 text-white rounded-xl flex items-center justify-center transition-all hover:scale-110"><i
+                  class="fab fa-twitter"></i></a>
+              <a href="#"
+                class="w-10 h-10 bg-navy-900 hover:bg-red-600 text-white rounded-xl flex items-center justify-center transition-all hover:scale-110"><i
+                  class="fab fa-facebook-f"></i></a>
+              <a href="#"
+                class="w-10 h-10 bg-navy-900 hover:bg-red-600 text-white rounded-xl flex items-center justify-center transition-all hover:scale-110"><i
+                  class="fab fa-instagram"></i></a>
+              <a href="#"
+                class="w-10 h-10 bg-navy-900 hover:bg-red-600 text-white rounded-xl flex items-center justify-center transition-all hover:scale-110"><i
+                  class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Contact Form -->
+        <div class="lg:col-span-3 animate-on-scroll delay-2">
+          <div
+            class="bg-white dark:bg-gray-700 rounded-3xl p-8 md:p-10 shadow-xl border border-gray-100 dark:border-gray-600">
+            <h3 class="font-syne font-black text-2xl text-navy-900 dark:text-white mb-2">Send Us a Message</h3>
+            <p class="text-gray-500 text-sm mb-8">Fill out the form and we'll get back to you within 24 hours.</p>
+            <form id="contactForm" novalidate>
+              <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="name">Full Name
+                    *</label>
+                  <input type="text" id="name" name="name" placeholder="Your full name"
+                    class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+                  <span id="nameError" class="error-msg"></span>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="email">Email
+                    Address *</label>
+                  <input type="email" id="email" name="email" placeholder="you@company.com"
+                    class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+                  <span id="emailError" class="error-msg"></span>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="phone">Phone
+                    Number</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000"
+                    class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="service">Service
+                    Interested In</label>
+                  <select id="service" name="service"
+                    class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500">
+                    <option value="">Select a service...</option>
+                    <option>Web Development</option>
+                    <option>Mobile App Development</option>
+                    <option>Cloud Solutions</option>
+                    <option>Cybersecurity</option>
+                    <option>DevOps</option>
+                    <option>UI/UX Design</option>
+                    <option>Digital Marketing</option>
+                    <option>SEO Optimization</option>
+                    <option>eCommerce</option>
+                    <option>IT Support</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-5">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="subject">Subject
+                  *</label>
+                <input type="text" id="subject" name="subject" placeholder="What's this about?"
+                  class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+                <span id="subjectError" class="error-msg"></span>
+              </div>
+              <div class="mb-5">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="budget">Estimated
+                  Budget</label>
+                <select id="budget" name="budget"
+                  class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500">
+                  <option value="">Select a budget range...</option>
+                  <option>Under $1,000</option>
+                  <option>$1,000 – $5,000</option>
+                  <option>$5,000 – $15,000</option>
+                  <option>$15,000 – $50,000</option>
+                  <option>$50,000+</option>
+                </select>
+              </div>
+              <div class="mb-8">
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2" for="message">Your
+                  Message *</label>
+                <textarea id="message" name="message" rows="5"
+                  placeholder="Tell us about your project, goals, timeline, and any specific requirements..."
+                  class="form-input resize-none dark:bg-gray-600 dark:text-white dark:border-gray-500"></textarea>
+                <span id="messageError" class="error-msg"></span>
+              </div>
+              <button type="submit"
+                class="w-full bg-red-600 hover:bg-red-700 text-white font-syne font-bold py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-red-600/30 text-lg flex items-center justify-center gap-3">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+              <p class="text-center text-xs text-gray-400 mt-4"><i class="fas fa-lock mr-1"></i>Your information is
+                secure and will never be shared with third parties.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP SECTION -->
+  <section class="py-16 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 animate-on-scroll">
+        <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">Find Us</span>
+        <h2 class="font-syne font-black text-3xl text-navy-900 dark:text-white mt-2">Our Offices</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- USA Map -->
+        <div class="rounded-2xl overflow-hidden shadow-lg animate-on-scroll delay-1">
+          <div class="bg-navy-900 px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-red-400"></i>
+              <div>
+                <p class="text-white font-syne font-bold text-sm">St. Petersburg, Florida</p>
+                <p class="text-white/50 text-xs">USA Office 🇺🇸</p>
+              </div>
+            </div>
+            <a href="https://maps.google.com?q=7901+4th+St+N+St+Petersburg+FL" target="_blank"
+              class="text-red-400 hover:text-red-300 text-xs font-medium flex items-center gap-1">Directions <i
+                class="fas fa-external-link-alt text-xs"></i></a>
+          </div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3525.063!2d-82.672!3d27.812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c2e5a6d!2sSt.+Petersburg%2C+FL+33702!5e0!3m2!1sen!2sus!4v1700000000000"
+            width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="ALHAWAIJ TECH USA Office Location"></iframe>
+        </div>
+        <!-- Pakistan Map -->
+        <div class="rounded-2xl overflow-hidden shadow-lg animate-on-scroll delay-2">
+          <div class="bg-navy-900 px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-red-400"></i>
+              <div>
+                <p class="text-white font-syne font-bold text-sm">Islamabad</p>
+                <p class="text-white/50 text-xs">Pakistan Office 🇵🇰</p>
+              </div>
+            </div>
+            <a href="https://maps.google.com?q=F+7/4+Frash+Town+Phase+2+Islamabad" target="_blank"
+              class="text-red-400 hover:text-red-300 text-xs font-medium flex items-center gap-1">Directions <i
+                class="fas fa-external-link-alt text-xs"></i></a>
+          </div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.99!2d73.0479!3d33.7294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6789f3d5a41feaa2!2sIslamabad%2C+Pakistan!5e0!3m2!1sen!2s!4v1700000000000"
+            width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="ALHAWAIJ TECH Pakistan Office Location"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 animate-on-scroll">
+        <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">FAQs</span>
+        <h2 class="font-syne font-black text-3xl text-navy-900 dark:text-white mt-2">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-4 animate-on-scroll delay-1">
+        <!-- FAQ items -->
+        <div class="bg-white dark:bg-gray-700 rounded-xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+          <button
+            class="accordion-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+            <span class="font-syne font-semibold text-navy-900 dark:text-white text-sm">How quickly can you start on my
+              project?</span>
+            <span class="accordion-icon text-red-600 font-bold text-lg flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="accordion-content hidden px-5 pb-5">
+            <p class="text-gray-500 text-sm leading-relaxed">For most projects, we can kick off within 3–5 business days
+              of contract signing. For urgent projects, we have a fast-track option. Contact us to discuss your timeline
+              and we'll do our best to accommodate.</p>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-gray-700 rounded-xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+          <button
+            class="accordion-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+            <span class="font-syne font-semibold text-navy-900 dark:text-white text-sm">What is your pricing
+              model?</span>
+            <span class="accordion-icon text-red-600 font-bold text-lg flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="accordion-content hidden px-5 pb-5">
+            <p class="text-gray-500 text-sm leading-relaxed">We offer fixed-price project quotes, hourly billing, and
+              monthly retainer models. Pricing depends on the scope and complexity of your project. We're transparent
+              with all costs — no hidden fees, ever. Request a free consultation for a custom quote.</p>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-gray-700 rounded-xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+          <button
+            class="accordion-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+            <span class="font-syne font-semibold text-navy-900 dark:text-white text-sm">Do you provide post-launch
+              support and maintenance?</span>
+            <span class="accordion-icon text-red-600 font-bold text-lg flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="accordion-content hidden px-5 pb-5">
+            <p class="text-gray-500 text-sm leading-relaxed">Absolutely. All our projects include a 30-day free bug-fix
+              warranty post-launch. Beyond that, we offer monthly maintenance and support packages that include updates,
+              monitoring, backups, and priority support.</p>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-gray-700 rounded-xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+          <button
+            class="accordion-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+            <span class="font-syne font-semibold text-navy-900 dark:text-white text-sm">Can you work with our existing
+              team or technology stack?</span>
+            <span class="accordion-icon text-red-600 font-bold text-lg flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="accordion-content hidden px-5 pb-5">
+            <p class="text-gray-500 text-sm leading-relaxed">Yes! We're experienced in augmenting existing teams and
+              integrating into established codebases. We work with almost every major tech stack. Just share your
+              requirements and our engineers will assess the best approach.</p>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-gray-700 rounded-xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+          <button
+            class="accordion-btn w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+            <span class="font-syne font-semibold text-navy-900 dark:text-white text-sm">How do you ensure project
+              quality and deadlines?</span>
+            <span class="accordion-icon text-red-600 font-bold text-lg flex-shrink-0 ml-4">+</span>
+          </button>
+          <div class="accordion-content hidden px-5 pb-5">
+            <p class="text-gray-500 text-sm leading-relaxed">We use Agile methodology with 2-week sprints, ensuring
+              regular deliverables and checkpoints. Every project has a dedicated project manager, code reviews, QA
+              testing, and CI/CD pipelines to maintain quality throughout the lifecycle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="relative">
+              <!-- <div
+                class="w-10 h-10 bg-red-600 flex items-center justify-center rounded font-syne font-black text-white text-xl">
+                A</div>
+              <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-white flex items-center justify-center rounded-sm">
+                <span class="text-navy-900 font-black text-xs font-syne">T</span>
+              </div> -->
+            </div>
+            <div><span class="text-white font-syne font-bold text-xl">ALHAWAIJ</span><span
+                class="block text-red-500 font-syne font-bold text-sm tracking-widest">TECH</span></div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Transforming businesses through innovative technology
+            solutions.</p>
+          <div class="flex gap-3"><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-linkedin-in text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-twitter text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-facebook-f text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-instagram text-sm"></i></a></div>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Quick Links</h5>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Home</a></li>
+            <li><a href="about.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>About Us</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Services</a></li>
+            <li><a href="portfolio.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Portfolio</a></li>
+            <li><a href="career.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Services</h5>
+          <ul class="space-y-3 text-sm">
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Web Development</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Mobile Apps</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Cloud & DevOps</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Cybersecurity</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Digital Marketing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Contact</h5>
+          <ul class="space-y-4 text-sm mb-6">
+            <li class="flex items-start gap-3 text-gray-400"><i
+                class="fas fa-map-marker-alt text-red-500 mt-0.5 w-4"></i><span>7901 4th St N #25245, St. Petersburg, FL
+                33702, USA</span></li>
+            <li class="flex items-start gap-3 text-gray-400"><i
+                class="fas fa-map-marker-alt text-red-500 mt-0.5 w-4"></i><span>F 7/4 Frash Town Phase 2, Islamabad,
+                Pakistan</span></li>
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-phone text-red-500 w-4"></i><a
+                href="tel:+18506803968" class="hover:text-white">+1 (850) 680-3968</a></li>
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-phone text-red-500 w-4"></i><a
+                href="tel:+923125059507" class="hover:text-white">+92 312 505 9507</a></li>
+          </ul>
+          <form class="newsletter-form flex gap-2"><input type="email" placeholder="Your email"
+              class="flex-1 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 text-sm outline-none focus:border-red-500 transition-colors" /><button
+              type="submit"
+              class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg transition-all text-sm font-medium"><i
+                class="fas fa-paper-plane"></i></button></form>
+        </div>
+      </div>
+      <div
+        class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <p>© 2025 ALHAWAIJ TECH. All rights reserved.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-white transition-colors">Privacy Policy</a><a href="#"
+            class="hover:text-white transition-colors">Terms of Service</a><a href="#"
+            class="hover:text-white transition-colors">Cookie Policy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop"
+    class="fixed bottom-8 right-8 w-12 h-12 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-xl flex items-center justify-center transition-all opacity-0 pointer-events-none z-50 hover:scale-110"><i
+      class="fas fa-chevron-up"></i></button>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

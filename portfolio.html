@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="ALHAWAIJ TECH Portfolio – Explore our work in web development, mobile apps, cloud, cybersecurity, and digital marketing." />
+  <title>Portfolio – ALHAWAIJ TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { navy: { 900: '#0A1F44', 800: '#132356', 700: '#1e3472' }, red: { 600: '#E11D2E', 700: '#c2111f' } }, fontFamily: { syne: ['Syne', 'sans-serif'], dm: ['DM Sans', 'sans-serif'] } } } }</script>
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-on-scroll.delay-1 {
+      transition-delay: .15s;
+    }
+
+    .animate-on-scroll.delay-2 {
+      transition-delay: .3s;
+    }
+
+    .animate-on-scroll.delay-3 {
+      transition-delay: .45s;
+    }
+
+    #navbar.scrolled {
+      background: #ffffff !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      /* optional shadow */
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #E11D2E;
+      transition: width .3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .portfolio-item {
+      transition: all .3s ease;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .portfolio-overlay {
+      opacity: 0;
+      transition: opacity .3s;
+      position: absolute;
+      inset: 0;
+    }
+
+    .filter-btn {
+      transition: all .2s;
+    }
+
+    .active-filter {
+      background: #0A1F44 !important;
+      color: #fff !important;
+    }
+
+    .page-hero {
+      background: linear-gradient(135deg, #0A1F44 0%, #132356 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+
+  <!-- NAVBAR (same as other pages) -->
+  <nav id="navbar" class="fixed w-full z-50 !bg-white border-b border-gray-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="ALHAWAIJ TECH Logo" class="h-12 w-auto object-contain">
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Home</a>
+          <a href="about.html" class="nav-link text-gray-900 text-sm font-medium">About</a>
+          <a href="services.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Services</a>
+          <a href="portfolio.html"
+            class="nav-link active text-gray-700 hover:text-red-600 text-sm font-medium transition">Portfolio</a>
+          <a href="career.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Careers</a>
+          <a href="contact.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Contact</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+
+          <!-- Theme Toggle -->
+          <button id="themeToggle"
+            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+
+            <svg id="moonIcon" class="w-4 h-4 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+            </svg>
+
+            <svg id="sunIcon" class="w-4 h-4 text-gray-700 hidden" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- Button -->
+          <a href="contact.html"
+            class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded font-syne font-semibold text-sm transition hover:shadow-lg hover:shadow-red-600/30">
+            Get Quote
+          </a>
+        </div>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn"
+          class="lg:hidden w-10 h-10 flex items-center justify-center rounded bg-gray-100 text-gray-700">
+
+          <svg id="menuIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+
+          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+      <div class="px-4 py-4 flex flex-col gap-3">
+        <a href="index.html" class="text-gray-700 hover:text-red-600 py-2">Home</a>
+        <a href="about.html" class="text-gray-900 py-2 font-medium">About</a>
+        <a href="services.html" class="text-gray-700 hover:text-red-600 py-2">Services</a>
+        <a href="portfolio.html" class="text-gray-700 hover:text-red-600 py-2">Portfolio</a>
+        <a href="career.html" class="text-gray-700 hover:text-red-600 py-2">Careers</a>
+        <a href="contact.html" class="text-gray-700 hover:text-red-600 py-2">Contact</a>
+
+        <a href="contact.html" class="bg-red-600 text-white px-4 py-2 rounded text-center font-semibold mt-2">
+          Get Quote
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero pt-32 pb-20 relative overflow-hidden">
+    <div class="absolute top-20 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span
+        class="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-medium px-4 py-2 rounded-full mb-6 border border-white/20"><i
+          class="fas fa-briefcase text-red-400"></i> Our Work</span>
+      <h1 class="font-syne font-black text-5xl md:text-6xl text-white mb-5">Our Portfolio</h1>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto">A showcase of projects we've delivered — from enterprise
+        platforms to consumer apps that delight millions.</p>
+      <div class="flex items-center justify-center gap-2 mt-6 text-sm text-gray-400"><a href="index.html"
+          class="hover:text-white transition-colors">Home</a><i
+          class="fas fa-chevron-right text-xs text-red-500"></i><span class="text-white">Portfolio</span></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO SECTION -->
+  <section class="py-24 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mb-14 animate-on-scroll">
+        <button
+          class="filter-btn active-filter px-6 py-2 rounded-full border-2 border-navy-900 text-navy-900 font-syne font-semibold text-sm transition-all hover:bg-navy-900 hover:text-white"
+          data-filter="all">All Projects</button>
+        <button
+          class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-600 font-syne font-semibold text-sm transition-all hover:border-navy-900 hover:text-navy-900"
+          data-filter="web">Web Dev</button>
+        <button
+          class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-600 font-syne font-semibold text-sm transition-all hover:border-navy-900 hover:text-navy-900"
+          data-filter="mobile">Mobile Apps</button>
+        <button
+          class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-600 font-syne font-semibold text-sm transition-all hover:border-navy-900 hover:text-navy-900"
+          data-filter="cloud">Cloud</button>
+        <button
+          class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-600 font-syne font-semibold text-sm transition-all hover:border-navy-900 hover:text-navy-900"
+          data-filter="design">Design</button>
+        <button
+          class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-600 font-syne font-semibold text-sm transition-all hover:border-navy-900 hover:text-navy-900"
+          data-filter="marketing">Marketing</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-1"
+          data-category="web" data-title="NexaCommerce Platform"
+          data-desc="A full-featured B2B eCommerce platform built with React and Node.js, supporting 10,000+ SKUs, real-time inventory, and multi-currency checkout. Reduced cart abandonment by 35%.">
+          <div
+            class="h-56 bg-gradient-to-br from-blue-600 to-navy-900 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-shopping-bag"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Web Dev</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">NexaCommerce Platform</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Web Development</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">NexaCommerce Platform</h3>
+            <p class="text-gray-500 text-sm">B2B eCommerce platform with real-time inventory & multi-currency support.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-2"
+          data-category="mobile" data-title="HealthTrack Mobile App"
+          data-desc="A cross-platform health tracking app built with React Native. Features include workout tracking, nutrition logging, AI-powered meal planning, and real-time health analytics. 50K+ active users on iOS and Android.">
+          <div
+            class="h-56 bg-gradient-to-br from-green-500 to-teal-700 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-heartbeat"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Mobile App</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">HealthTrack Mobile App</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Mobile App</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">HealthTrack Mobile App</h3>
+            <p class="text-gray-500 text-sm">Cross-platform health tracking app with AI-powered meal planning. 50K+
+              users.</p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-3"
+          data-category="cloud" data-title="CloudMigrate Enterprise"
+          data-desc="Led a full cloud migration for a 500-employee enterprise from on-premise to AWS. Achieved 60% cost reduction, 99.99% uptime SLA, and implemented auto-scaling for peak traffic handling.">
+          <div
+            class="h-56 bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Cloud</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">CloudMigrate Enterprise</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Cloud Solutions</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">CloudMigrate Enterprise</h3>
+            <p class="text-gray-500 text-sm">Full AWS migration achieving 60% cost reduction and 99.99% uptime.</p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-1"
+          data-category="design" data-title="Luxura Brand Identity"
+          data-desc="Complete brand identity design for a luxury lifestyle brand. Included logo suite, brand guidelines, typography system, color palette, packaging design, and digital asset library. Delivered 200+ brand assets.">
+          <div
+            class="h-56 bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-palette"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Design</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">Luxura Brand Identity</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Graphic Design</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">Luxura Brand Identity</h3>
+            <p class="text-gray-500 text-sm">Complete luxury brand identity with 200+ assets, guidelines & packaging.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-2"
+          data-category="marketing" data-title="GrowthBoost SEO Campaign"
+          data-desc="A comprehensive 6-month SEO and digital marketing campaign for a retail brand. Grew organic traffic by 320%, increased conversions by 180%, and achieved #1 ranking for 45 target keywords.">
+          <div
+            class="h-56 bg-gradient-to-br from-red-500 to-pink-700 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-chart-bar"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Marketing</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">GrowthBoost Campaign</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Digital Marketing</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">GrowthBoost SEO Campaign
+            </h3>
+            <p class="text-gray-500 text-sm">320% organic traffic growth and #1 rankings for 45 keywords in 6 months.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-3"
+          data-category="web" data-title="FinDash Analytics Portal"
+          data-desc="A real-time financial analytics dashboard built for a fintech startup. Features include live market data feeds, portfolio tracking, risk analysis tools, and customizable reporting. Handles 1M+ data points per minute.">
+          <div
+            class="h-56 bg-gradient-to-br from-navy-800 to-navy-900 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-chart-pie"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Web Dev</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">FinDash Analytics Portal</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Web Development</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">FinDash Analytics Portal
+            </h3>
+            <p class="text-gray-500 text-sm">Real-time fintech dashboard processing 1M+ data points per minute.</p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-1"
+          data-category="mobile" data-title="DeliveryPro Driver App"
+          data-desc="A logistics and delivery management app for a last-mile delivery company. Features real-time GPS tracking, route optimization, proof of delivery, customer notifications, and driver performance analytics.">
+          <div
+            class="h-56 bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-truck"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Mobile App</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">DeliveryPro Driver App</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Mobile App</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">DeliveryPro Driver App</h3>
+            <p class="text-gray-500 text-sm">Logistics app with real-time GPS tracking and route optimization.</p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-2"
+          data-category="cloud" data-title="SecureVault DevSecOps"
+          data-desc="Implemented a comprehensive DevSecOps pipeline for a healthcare company including automated security scanning, compliance monitoring, secrets management, and zero-trust network architecture.">
+          <div
+            class="h-56 bg-gradient-to-br from-red-700 to-navy-900 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-lock"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">Cloud / Security</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">SecureVault DevSecOps</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">Cloud & Security</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">SecureVault DevSecOps</h3>
+            <p class="text-gray-500 text-sm">Zero-trust DevSecOps pipeline for HIPAA-compliant healthcare platform.</p>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item relative rounded-2xl overflow-hidden shadow-lg bg-white dark:bg-gray-700 animate-on-scroll delay-3"
+          data-category="design" data-title="EduLearn Platform UI/UX"
+          data-desc="Complete UI/UX redesign for an edtech platform serving 200,000 students. User research, journey mapping, wireframing, and high-fidelity Figma prototypes. Improved course completion rate by 65%.">
+          <div
+            class="h-56 bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-6xl relative">
+            <i class="fas fa-graduation-cap"></i>
+            <div class="portfolio-overlay bg-navy-900/90 rounded-t-2xl flex flex-col items-center justify-center gap-3">
+              <span class="bg-red-600 text-white text-xs font-medium px-3 py-1 rounded-full">UI/UX Design</span>
+              <h3 class="text-white font-syne font-bold text-lg px-4 text-center">EduLearn Platform UI/UX</h3>
+              <button
+                class="portfolio-view-btn bg-white text-navy-900 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-red-600 hover:text-white transition-all"><i
+                  class="fas fa-eye mr-2"></i>View Details</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs text-red-600 font-semibold uppercase tracking-widest">UI/UX Design</span>
+            <h3 class="font-syne font-bold text-lg text-navy-900 dark:text-white mt-1 mb-2">EduLearn Platform UI/UX</h3>
+            <p class="text-gray-500 text-sm">EdTech redesign boosting course completion by 65% for 200K students.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="portfolioModal" class="hidden fixed inset-0 bg-black/70 z-50 items-center justify-center p-4"
+    style="backdrop-filter:blur(4px)">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-lg w-full p-8 shadow-2xl relative">
+      <button id="modalClose"
+        class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-red-600 hover:text-white transition-all text-gray-600 dark:text-gray-300">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+      <div class="w-16 h-16 bg-navy-900 rounded-2xl flex items-center justify-center text-white text-2xl mb-5"><i
+          class="fas fa-briefcase"></i></div>
+      <span id="modalCategory" class="text-xs text-red-600 font-semibold uppercase tracking-widest"></span>
+      <h3 id="modalTitle" class="font-syne font-black text-2xl text-navy-900 dark:text-white mt-2 mb-4"></h3>
+      <p id="modalDesc" class="text-gray-500 dark:text-gray-400 leading-relaxed mb-6"></p>
+      <div class="flex gap-3">
+        <a href="contact.html"
+          class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-5 py-2 rounded-lg text-sm transition-all">Start
+          Similar Project</a>
+        <button id="modalClose2"
+          onclick="document.getElementById('portfolioModal').classList.add('hidden');document.getElementById('portfolioModal').classList.remove('flex');document.body.style.overflow=''"
+          class="border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 font-semibold px-5 py-2 rounded-lg text-sm hover:border-navy-900 transition-all">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA + Footer (same as services.html) -->
+  <section class="py-20 bg-navy-900">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="font-syne font-black text-4xl text-white mb-4">Have a Project in Mind?</h2>
+      <p class="text-gray-400 mb-8 text-lg">Let's build something amazing together. Get a free consultation today.</p>
+      <a href="contact.html"
+        class="bg-red-600 hover:bg-red-700 text-white font-syne font-bold px-10 py-4 rounded-xl transition-all hover:shadow-xl hover:shadow-red-600/30">Start
+        Your Project</a>
+    </div>
+  </section>
+
+  <footer class="bg-navy-900 border-t border-white/10 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="relative">
+              <!-- <div
+                class="w-10 h-10 bg-red-600 flex items-center justify-center rounded font-syne font-black text-white text-xl">
+                A</div>
+              <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-white flex items-center justify-center rounded-sm">
+                <span class="text-navy-900 font-black text-xs font-syne">T</span>
+              </div> -->
+            </div>
+            <div><span class="text-white font-syne font-bold text-xl">ALHAWAIJ</span><span
+                class="block text-red-500 font-syne font-bold text-sm tracking-widest">TECH</span></div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Transforming businesses through innovative technology
+            solutions.</p>
+          <div class="flex gap-3"><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-linkedin-in text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-twitter text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-facebook-f text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-instagram text-sm"></i></a></div>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Quick Links</h5>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Home</a></li>
+            <li><a href="about.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>About Us</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Services</a></li>
+            <li><a href="portfolio.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Portfolio</a></li>
+            <li><a href="contact.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Services</h5>
+          <ul class="space-y-3 text-sm">
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Web Development</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Mobile Apps</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Cloud Solutions</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Digital Marketing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Contact</h5>
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-start gap-3 text-gray-400"><i class="fas fa-phone text-red-500 mt-0.5 w-4"></i><a
+                href="tel:+18506803968" class="hover:text-white">+1 (850) 680-3968</a></li>
+            <li class="flex items-start gap-3 text-gray-400"><i class="fas fa-phone text-red-500 mt-0.5 w-4"></i><a
+                href="tel:+923125059507" class="hover:text-white">+92 312 505 9507</a></li>
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-clock text-red-500 w-4"></i>Mon–Sat:
+              9am–8pm</li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <p>© 2025 ALHAWAIJ TECH. All rights reserved.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-white transition-colors">Privacy Policy</a><a href="#"
+            class="hover:text-white transition-colors">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop"
+    class="fixed bottom-8 right-8 w-12 h-12 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-xl flex items-center justify-center transition-all opacity-0 pointer-events-none z-50 hover:scale-110"><i
+      class="fas fa-chevron-up"></i></button>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

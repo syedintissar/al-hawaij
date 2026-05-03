@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Careers at ALHAWAIJ TECH – Join our team of engineers, designers, and marketers. Explore open positions and apply today." />
+  <title>Careers – ALHAWAIJ TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { navy: { 900: '#0A1F44', 800: '#132356', 700: '#1e3472', 50: '#f0f3fa' }, red: { 600: '#E11D2E', 700: '#c2111f' } }, fontFamily: { syne: ['Syne', 'sans-serif'], dm: ['DM Sans', 'sans-serif'] } } } }</script>
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-on-scroll.delay-1 {
+      transition-delay: .15s;
+    }
+
+    .animate-on-scroll.delay-2 {
+      transition-delay: .3s;
+    }
+
+    .animate-on-scroll.delay-3 {
+      transition-delay: .45s;
+    }
+
+    .animate-on-scroll.delay-4 {
+      transition-delay: .6s;
+    }
+
+    #navbar.scrolled {
+      background: #ffffff !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      /* optional shadow */
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #E11D2E;
+      transition: width .3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .page-hero {
+      background: linear-gradient(135deg, #0A1F44 0%, #132356 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .job-card {
+      transition: all .3s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(10, 31, 68, .12);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: .75rem 1rem;
+      border-radius: .75rem;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #E11D2E;
+      box-shadow: 0 0 0 3px rgba(225, 29, 46, .08);
+    }
+
+    .dark .form-input {
+      background: #374151;
+      border-color: #4b5563;
+      color: #f9fafb;
+    }
+
+    .perks-card {
+      transition: all .3s;
+    }
+
+    .perks-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(10, 31, 68, .1);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #E11D2E, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .apply-modal {
+      display: none;
+    }
+
+    .apply-modal.show {
+      display: flex;
+    }
+
+    .badge-new {
+      animation: pulse-badge 2s infinite;
+    }
+
+    @keyframes pulse-badge {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .7
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed w-full z-50 !bg-white border-b border-gray-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="ALHAWAIJ TECH Logo" class="h-12 w-auto object-contain">
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Home</a>
+          <a href="about.html" class="nav-link text-gray-900 text-sm font-medium">About</a>
+          <a href="services.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Services</a>
+          <a href="portfolio.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Portfolio</a>
+          <a href="career.html"
+            class="nav-link active text-gray-700 hover:text-red-600 text-sm font-medium transition">Careers</a>
+          <a href="contact.html"
+            class="nav-link text-gray-700 hover:text-red-600 text-sm font-medium transition">Contact</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+
+          <!-- Theme Toggle -->
+          <button id="themeToggle"
+            class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition">
+
+            <svg id="moonIcon" class="w-4 h-4 text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+            </svg>
+
+            <svg id="sunIcon" class="w-4 h-4 text-gray-700 hidden" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- Button -->
+          <a href="contact.html"
+            class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded font-syne font-semibold text-sm transition hover:shadow-lg hover:shadow-red-600/30">
+            Get Quote
+          </a>
+        </div>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn"
+          class="lg:hidden w-10 h-10 flex items-center justify-center rounded bg-gray-100 text-gray-700">
+
+          <svg id="menuIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+
+          <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200">
+      <div class="px-4 py-4 flex flex-col gap-3">
+        <a href="index.html" class="text-gray-700 hover:text-red-600 py-2">Home</a>
+        <a href="about.html" class="text-gray-900 py-2 font-medium">About</a>
+        <a href="services.html" class="text-gray-700 hover:text-red-600 py-2">Services</a>
+        <a href="portfolio.html" class="text-gray-700 hover:text-red-600 py-2">Portfolio</a>
+        <a href="career.html" class="text-gray-700 hover:text-red-600 py-2">Careers</a>
+        <a href="contact.html" class="text-gray-700 hover:text-red-600 py-2">Contact</a>
+
+        <a href="contact.html" class="bg-red-600 text-white px-4 py-2 rounded text-center font-semibold mt-2">
+          Get Quote
+        </a>
+      </div>
+    </div>
+  </nav>
+  <!-- PAGE HERO -->
+  <section class="page-hero pt-32 pb-20">
+    <div class="absolute top-20 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-20 w-64 h-64 bg-blue-700/10 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span
+        class="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-medium px-4 py-2 rounded-full mb-6 border border-white/20"><i
+          class="fas fa-briefcase text-red-400"></i> We're Hiring</span>
+      <h1 class="font-syne font-black text-5xl md:text-6xl text-white mb-5">Build Your Career<br />at ALHAWAIJ TECH</h1>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-8">Join a team of passionate technologists shaping the future
+        of digital innovation. We believe in people, growth, and impact.</p>
+      <div class="flex flex-wrap justify-center gap-6 mb-6">
+        <div class="flex items-center gap-2 text-white/70 text-sm"><i
+            class="fas fa-check-circle text-green-400"></i>Remote-friendly</div>
+        <div class="flex items-center gap-2 text-white/70 text-sm"><i
+            class="fas fa-check-circle text-green-400"></i>Competitive salaries</div>
+        <div class="flex items-center gap-2 text-white/70 text-sm"><i
+            class="fas fa-check-circle text-green-400"></i>Growth opportunities</div>
+        <div class="flex items-center gap-2 text-white/70 text-sm"><i
+            class="fas fa-check-circle text-green-400"></i>Great culture</div>
+      </div>
+      <div class="flex items-center justify-center gap-2 text-sm text-gray-400"><a href="index.html"
+          class="hover:text-white transition-colors">Home</a><i
+          class="fas fa-chevron-right text-xs text-red-500"></i><span class="text-white">Careers</span></div>
+    </div>
+  </section>
+
+  <!-- COMPANY CULTURE -->
+  <section class="py-24 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-on-scroll">
+          <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">Our Culture</span>
+          <h2 class="font-syne font-black text-4xl text-navy-900 dark:text-white mt-3 mb-6">Where Talent<br /><span
+              class="gradient-text">Meets Opportunity</span></h2>
+          <p class="text-gray-500 leading-relaxed mb-6">At ALHAWAIJ TECH, we've built a culture where curiosity is
+            celebrated, initiative is rewarded, and every team member has the opportunity to make a real impact. We're a
+            diverse, inclusive team spread across two countries and united by a shared passion for technology.</p>
+          <p class="text-gray-500 leading-relaxed mb-8">Whether you're a fresh graduate or a seasoned professional, if
+            you're driven, collaborative, and love solving hard problems — you'll thrive here.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-users"></i>
+              </div>
+              <div>
+                <p class="font-syne font-bold text-navy-900 dark:text-white text-sm">50+</p>
+                <p class="text-gray-500 text-xs">Team Members</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-globe"></i>
+              </div>
+              <div>
+                <p class="font-syne font-bold text-navy-900 dark:text-white text-sm">12+</p>
+                <p class="text-gray-500 text-xs">Nationalities</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-star"></i>
+              </div>
+              <div>
+                <p class="font-syne font-bold text-navy-900 dark:text-white text-sm">4.8/5</p>
+                <p class="text-gray-500 text-xs">Employee Rating</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-laptop-house"></i>
+              </div>
+              <div>
+                <p class="font-syne font-bold text-navy-900 dark:text-white text-sm">Hybrid</p>
+                <p class="text-gray-500 text-xs">Work Model</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Culture Visual -->
+        <div class="grid grid-cols-2 gap-4 animate-on-scroll delay-2">
+          <div class="space-y-4">
+            <div class="bg-navy-900 rounded-2xl p-6 text-white">
+              <div class="text-3xl mb-3">🚀</div>
+              <h4 class="font-syne font-bold mb-2">Move Fast</h4>
+              <p class="text-white/60 text-xs">We ship often, learn quickly, and iterate with purpose.</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6">
+              <div class="text-3xl mb-3">🎯</div>
+              <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Own It</h4>
+              <p class="text-gray-500 text-xs">Take ownership of your work. No micromanagement here.</p>
+            </div>
+          </div>
+          <div class="space-y-4 mt-6">
+            <div class="bg-red-600 rounded-2xl p-6 text-white">
+              <div class="text-3xl mb-3">💡</div>
+              <h4 class="font-syne font-bold mb-2">Keep Learning</h4>
+              <p class="text-white/80 text-xs">Monthly training budgets, workshops, and conference allowances.</p>
+            </div>
+            <div class="bg-navy-900 rounded-2xl p-6 text-white">
+              <div class="text-3xl mb-3">🤝</div>
+              <h4 class="font-syne font-bold mb-2">Together</h4>
+              <p class="text-white/60 text-xs">Collaborative, inclusive, and supportive at every level.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS & BENEFITS -->
+  <section class="py-24 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">Why Join Us</span>
+        <h2 class="font-syne font-black text-4xl md:text-5xl text-navy-900 dark:text-white mt-3 mb-4">Perks & Benefits
+        </h2>
+        <p class="text-gray-500 max-w-xl mx-auto">We take care of our team so they can take care of our clients.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-1">
+          <div
+            class="w-14 h-14 bg-blue-50 dark:bg-blue-900/30 text-navy-900 dark:text-blue-300 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Competitive Pay</h4>
+          <p class="text-gray-500 text-sm">Market-rate salaries with annual performance reviews and bonuses.</p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-2">
+          <div
+            class="w-14 h-14 bg-green-50 dark:bg-green-900/30 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Health Insurance</h4>
+          <p class="text-gray-500 text-sm">Comprehensive health, dental, and vision coverage for you and your family.
+          </p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-3">
+          <div
+            class="w-14 h-14 bg-purple-50 dark:bg-purple-900/30 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-laptop-house"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Remote Work</h4>
+          <p class="text-gray-500 text-sm">Flexible hybrid model. Work from anywhere — we judge by output, not location.
+          </p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-4">
+          <div
+            class="w-14 h-14 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Learning Budget</h4>
+          <p class="text-gray-500 text-sm">$1,500/year for courses, books, conferences, and certifications.</p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-1">
+          <div
+            class="w-14 h-14 bg-red-50 dark:bg-red-900/30 text-red-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-plane"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Paid Time Off</h4>
+          <p class="text-gray-500 text-sm">25 days annual leave, plus national holidays and a mental health day.</p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-2">
+          <div
+            class="w-14 h-14 bg-orange-50 dark:bg-orange-900/30 text-orange-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Equipment Allowance</h4>
+          <p class="text-gray-500 text-sm">MacBook + $500 home office setup budget from Day 1.</p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-3">
+          <div
+            class="w-14 h-14 bg-teal-50 dark:bg-teal-900/30 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Career Growth</h4>
+          <p class="text-gray-500 text-sm">Clear growth paths, mentorship programs, and fast-track promotions.</p>
+        </div>
+        <div
+          class="perks-card bg-white dark:bg-gray-700 rounded-2xl p-6 border border-gray-100 dark:border-gray-600 text-center animate-on-scroll delay-4">
+          <div
+            class="w-14 h-14 bg-pink-50 dark:bg-pink-900/30 text-pink-600 rounded-xl flex items-center justify-center text-2xl mb-4 mx-auto">
+            <i class="fas fa-users"></i>
+          </div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Team Events</h4>
+          <p class="text-gray-500 text-sm">Quarterly team retreats, hackathons, and Friday socials.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOB LISTINGS -->
+  <section class="py-24 bg-white dark:bg-gray-900" id="openings">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">Open Positions</span>
+        <h2 class="font-syne font-black text-4xl md:text-5xl text-navy-900 dark:text-white mt-3 mb-4">Current Job
+          Openings</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Don't see your role? Send us a general application — we're always
+          looking for exceptional talent.</p>
+      </div>
+
+      <!-- Engineering -->
+      <div class="mb-10 animate-on-scroll delay-1">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center"><i
+              class="fas fa-code text-sm"></i></div>
+          <h3 class="font-syne font-bold text-xl text-navy-900 dark:text-white">Engineering</h3>
+          <div class="h-px flex-1 bg-gray-100 dark:bg-gray-700"></div>
+        </div>
+        <div class="space-y-4">
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-xl text-navy-900 dark:text-blue-300 flex-shrink-0">
+                <i class="fas fa-code"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h4 class="font-syne font-bold text-navy-900 dark:text-white">Senior Full-Stack Developer</h4>
+                  <span
+                    class="badge-new bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full">New</span>
+                </div>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-red-500"></i>Islamabad /
+                    Remote</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$2,500–$4,000/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>React · Node.js ·
+                    AWS</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('Senior Full-Stack Developer')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-purple-50 dark:bg-purple-900/30 rounded-xl flex items-center justify-center text-xl text-purple-600 flex-shrink-0">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-1">React Native Developer</h4>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-red-500"></i>Remote</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$2,000–$3,500/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>React Native ·
+                    TypeScript · Firebase</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('React Native Developer')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-orange-50 dark:bg-orange-900/30 rounded-xl flex items-center justify-center text-xl text-orange-600 flex-shrink-0">
+                <i class="fas fa-infinity"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h4 class="font-syne font-bold text-navy-900 dark:text-white">DevOps / Cloud Engineer</h4>
+                  <span
+                    class="badge-new bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded-full">Urgent</span>
+                </div>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-red-500"></i>USA /
+                    Remote</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$4,000–$7,000/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>AWS · Kubernetes
+                    · Terraform</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('DevOps / Cloud Engineer')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Design -->
+      <div class="mb-10 animate-on-scroll delay-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center"><i
+              class="fas fa-paint-brush text-sm"></i></div>
+          <h3 class="font-syne font-bold text-xl text-navy-900 dark:text-white">Design</h3>
+          <div class="h-px flex-1 bg-gray-100 dark:bg-gray-700"></div>
+        </div>
+        <div class="space-y-4">
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-pink-50 dark:bg-pink-900/30 rounded-xl flex items-center justify-center text-xl text-pink-600 flex-shrink-0">
+                <i class="fas fa-vector-square"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h4 class="font-syne font-bold text-navy-900 dark:text-white">Senior UI/UX Designer</h4>
+                  <span
+                    class="badge-new bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full">New</span>
+                </div>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-red-500"></i>Islamabad /
+                    Remote</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$1,800–$3,200/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>Figma · Adobe XD
+                    · Prototyping</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('Senior UI/UX Designer')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-yellow-50 dark:bg-yellow-900/30 rounded-xl flex items-center justify-center text-xl text-yellow-600 flex-shrink-0">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <div>
+                <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-1">Graphic Designer</h4>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-map-marker-alt text-red-500"></i>Islamabad</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$800–$1,500/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>Illustrator ·
+                    Photoshop · After Effects</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('Graphic Designer')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Marketing -->
+      <div class="mb-10 animate-on-scroll delay-3">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 bg-red-600/10 text-red-600 rounded-lg flex items-center justify-center"><i
+              class="fas fa-chart-line text-sm"></i></div>
+          <h3 class="font-syne font-bold text-xl text-navy-900 dark:text-white">Marketing & Growth</h3>
+          <div class="h-px flex-1 bg-gray-100 dark:bg-gray-700"></div>
+        </div>
+        <div class="space-y-4">
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-green-50 dark:bg-green-900/30 rounded-xl flex items-center justify-center text-xl text-green-600 flex-shrink-0">
+                <i class="fas fa-search"></i>
+              </div>
+              <div>
+                <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-1">SEO & Content Specialist</h4>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-red-500"></i>Remote</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$900–$1,800/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>SEMrush · Ahrefs
+                    · WordPress</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('SEO & Content Specialist')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+          <div
+            class="job-card bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-xl text-blue-600 flex-shrink-0">
+                <i class="fas fa-ad"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h4 class="font-syne font-bold text-navy-900 dark:text-white">Paid Media Specialist</h4>
+                  <span
+                    class="badge-new bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded-full">New</span>
+                </div>
+                <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-red-500"></i>Remote</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-clock text-red-500"></i>Full-time</span>
+                  <span class="flex items-center gap-1"><i
+                      class="fas fa-dollar-sign text-red-500"></i>$1,200–$2,200/mo</span>
+                  <span class="flex items-center gap-1"><i class="fas fa-layer-group text-red-500"></i>Google Ads · Meta
+                    Ads · Analytics</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="openApplyModal('Paid Media Specialist')"
+              class="bg-red-600 hover:bg-red-700 text-white font-syne font-semibold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap hover:shadow-lg hover:shadow-red-600/30">Apply
+              Now</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- General Application Banner -->
+      <div class="bg-navy-900 rounded-3xl p-8 md:p-10 text-center animate-on-scroll">
+        <div
+          class="w-16 h-16 bg-red-600/20 rounded-full flex items-center justify-center text-red-400 text-2xl mx-auto mb-4">
+          <i class="fas fa-paper-plane"></i>
+        </div>
+        <h3 class="font-syne font-black text-2xl text-white mb-3">Don't see a matching role?</h3>
+        <p class="text-gray-400 mb-6 max-w-lg mx-auto">We're always on the lookout for exceptional talent. Send us your
+          CV and we'll reach out when the right opportunity comes up.</p>
+        <button onclick="openApplyModal('General Application')"
+          class="bg-red-600 hover:bg-red-700 text-white font-syne font-bold px-8 py-3 rounded-xl transition-all hover:shadow-xl hover:shadow-red-600/30">Send
+          General Application</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HIRING PROCESS -->
+  <section class="py-24 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="text-red-600 font-syne font-semibold text-sm tracking-widest uppercase">How It Works</span>
+        <h2 class="font-syne font-black text-4xl text-navy-900 dark:text-white mt-3">Our Hiring Process</h2>
+        <p class="text-gray-500 mt-3">Simple, transparent, and respectful of your time.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center animate-on-scroll delay-1">
+          <div class="relative">
+            <div
+              class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4 shadow-lg shadow-red-600/30">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="absolute top-8 left-full w-full h-0.5 bg-gray-200 dark:bg-gray-600 hidden lg:block -z-10"></div>
+          </div>
+          <div
+            class="bg-red-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mx-auto -mt-2 mb-3">
+            1</div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Apply Online</h4>
+          <p class="text-gray-500 text-sm">Submit your CV and portfolio through our form. Takes under 5 minutes.</p>
+        </div>
+        <div class="text-center animate-on-scroll delay-2">
+          <div class="relative">
+            <div
+              class="w-16 h-16 bg-navy-900 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="absolute top-8 left-full w-full h-0.5 bg-gray-200 dark:bg-gray-600 hidden lg:block -z-10"></div>
+          </div>
+          <div
+            class="bg-navy-900 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mx-auto -mt-2 mb-3">
+            2</div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Screening Call</h4>
+          <p class="text-gray-500 text-sm">A 20-minute call with HR to discuss your background and expectations.</p>
+        </div>
+        <div class="text-center animate-on-scroll delay-3">
+          <div class="relative">
+            <div
+              class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4 shadow-lg shadow-red-600/30">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <div class="absolute top-8 left-full w-full h-0.5 bg-gray-200 dark:bg-gray-600 hidden lg:block -z-10"></div>
+          </div>
+          <div
+            class="bg-red-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mx-auto -mt-2 mb-3">
+            3</div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Technical Test</h4>
+          <p class="text-gray-500 text-sm">A short, relevant task or technical interview depending on your role.</p>
+        </div>
+        <div class="text-center animate-on-scroll delay-4">
+          <div
+            class="w-16 h-16 bg-navy-900 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <div
+            class="bg-navy-900 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center mx-auto -mt-2 mb-3">
+            4</div>
+          <h4 class="font-syne font-bold text-navy-900 dark:text-white mb-2">Offer & Onboard</h4>
+          <p class="text-gray-500 text-sm">Receive your offer, sign, and start your journey with ALHAWAIJ TECH!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY MODAL -->
+  <div id="applyModal" class="apply-modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4"
+    style="backdrop-filter:blur(4px)">
+    <div
+      class="bg-white dark:bg-gray-800 rounded-3xl max-w-xl w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeApplyModal()"
+        class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-red-600 hover:text-white transition-all text-gray-600 dark:text-gray-300">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+      <div class="w-14 h-14 bg-red-600/10 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-5"><i
+          class="fas fa-paper-plane"></i></div>
+      <h3 class="font-syne font-black text-2xl text-navy-900 dark:text-white mb-1">Apply Now</h3>
+      <p id="applyJobTitle" class="text-red-600 font-semibold mb-6 text-sm"></p>
+      <form id="careerForm" novalidate>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Full Name *</label>
+            <input type="text" name="careerName" placeholder="John Smith" required
+              class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Email *</label>
+            <input type="email" name="careerEmail" placeholder="you@email.com" required
+              class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Phone</label>
+            <input type="tel" name="careerPhone" placeholder="+92 300 0000000"
+              class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Years of Experience</label>
+            <select name="experience" class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500">
+              <option>0–1 years</option>
+              <option>1–3 years</option>
+              <option>3–5 years</option>
+              <option>5–8 years</option>
+              <option>8+ years</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">LinkedIn Profile</label>
+          <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourprofile"
+            class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Portfolio / GitHub</label>
+          <input type="url" name="portfolio" placeholder="https://github.com/username"
+            class="form-input dark:bg-gray-600 dark:text-white dark:border-gray-500" />
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Upload CV / Resume *</label>
+          <div
+            class="border-2 border-dashed border-gray-200 dark:border-gray-600 rounded-xl p-5 text-center hover:border-red-500 transition-colors cursor-pointer"
+            onclick="document.getElementById('cvInput').click()">
+            <i class="fas fa-cloud-upload-alt text-3xl text-gray-300 dark:text-gray-500 mb-2"></i>
+            <p class="text-sm text-gray-500">Click to upload or drag & drop</p>
+            <p class="text-xs text-gray-400 mt-1">PDF, DOC, DOCX up to 5MB</p>
+            <input type="file" id="cvInput" name="cv" accept=".pdf,.doc,.docx" class="hidden"
+              onchange="handleFileUpload(this)" />
+          </div>
+          <div id="fileInfo" class="hidden mt-2 flex items-center gap-2 text-sm text-green-600"><i
+              class="fas fa-check-circle"></i><span id="fileName"></span></div>
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Why do you want to join
+            ALHAWAIJ TECH?</label>
+          <textarea name="motivation" rows="3" placeholder="Tell us what excites you about this role and our company..."
+            class="form-input resize-none dark:bg-gray-600 dark:text-white dark:border-gray-500"></textarea>
+        </div>
+        <button type="submit"
+          class="w-full bg-red-600 hover:bg-red-700 text-white font-syne font-bold py-3.5 rounded-xl transition-all hover:shadow-xl hover:shadow-red-600/30 text-base">
+          Submit Application <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="relative">
+              <!-- <div
+                class="w-10 h-10 bg-red-600 flex items-center justify-center rounded font-syne font-black text-white text-xl">
+                A</div>
+              <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-white flex items-center justify-center rounded-sm">
+                <span class="text-navy-900 font-black text-xs font-syne">T</span>
+              </div> -->
+            </div>
+            <div><span class="text-white font-syne font-bold text-xl">ALHAWAIJ</span><span
+                class="block text-red-500 font-syne font-bold text-sm tracking-widest">TECH</span></div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Transforming businesses through innovative technology
+            solutions.</p>
+          <div class="flex gap-3"><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-linkedin-in text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-twitter text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-facebook-f text-sm"></i></a><a href="#"
+              class="w-9 h-9 bg-white/10 hover:bg-red-600 rounded-lg flex items-center justify-center transition-all"><i
+                class="fab fa-instagram text-sm"></i></a></div>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Quick Links</h5>
+          <ul class="space-y-3 text-sm">
+            <li><a href="index.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Home</a></li>
+            <li><a href="about.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>About Us</a></li>
+            <li><a href="services.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Services</a></li>
+            <li><a href="portfolio.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Portfolio</a></li>
+            <li><a href="career.html"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Open Roles</h5>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#openings"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>Senior Full-Stack Dev</a></li>
+            <li><a href="#openings"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>React Native Dev</a></li>
+            <li><a href="#openings"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>DevOps Engineer</a></li>
+            <li><a href="#openings"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>UI/UX Designer</a></li>
+            <li><a href="#openings"
+                class="text-gray-400 hover:text-red-400 transition-colors flex items-center gap-2"><i
+                  class="fas fa-chevron-right text-xs text-red-600"></i>SEO Specialist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-syne font-bold text-white mb-5 text-sm tracking-widest uppercase">Contact HR</h5>
+          <ul class="space-y-4 text-sm mb-6">
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-envelope text-red-500 w-4"></i><a
+                href="mailto:careers@alhawaijtech.com" class="hover:text-white">careers@alhawaijtech.com</a></li>
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-phone text-red-500 w-4"></i><a
+                href="tel:+18506803968" class="hover:text-white">+1 (850) 680-3968</a></li>
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-phone text-red-500 w-4"></i><a
+                href="tel:+923125059507" class="hover:text-white">+92 312 505 9507</a></li>
+            <li class="flex items-center gap-3 text-gray-400"><i class="fas fa-clock text-red-500 w-4"></i>Mon–Sat:
+              9am–8pm</li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <p>© 2025 ALHAWAIJ TECH. All rights reserved.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-white transition-colors">Privacy Policy</a><a href="#"
+            class="hover:text-white transition-colors">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop"
+    class="fixed bottom-8 right-8 w-12 h-12 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-xl flex items-center justify-center transition-all opacity-0 pointer-events-none z-50 hover:scale-110"><i
+      class="fas fa-chevron-up"></i></button>
+
+  <script src="js/script.js"></script>
+  <script>
+    function openApplyModal(role) {
+      document.getElementById('applyJobTitle').textContent = 'Applying for: ' + role;
+      const modal = document.getElementById('applyModal');
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('applyModal').addEventListener('click', function (e) {
+      if (e.target === this) closeApplyModal();
+    });
+    function handleFileUpload(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('fileInfo').classList.remove('hidden');
+        document.getElementById('fileName').textContent = input.files[0].name;
+      }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeApplyModal();
+    });
+  </script>
+</body>
+
+</html>
